@@ -1,0 +1,10 @@
+---
+import Section from "./Section.astro";
+import { profile } from "../data/profile";
+---
+
+<Section id="about" eyebrow="01" title="About">
+  <div class="max-w-3xl space-y-5 text-lg leading-relaxed text-pretty">
+    {profile.about.map((p) => <p>{p}</p>)}
+  </div>
+</Section>

@@ -1,0 +1,58 @@
+---
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import { profile } from "../data/profile";
+
+const { contact } = profile;
+
+const channels = [
+  { label: "Email", value: contact.email, href: `mailto:${contact.email}`, icon: "mail" as const, external: false },
+  {
+    label: "LinkedIn",
+    value: contact.linkedin.replace(/\/+$/, "").split("/").pop() ?? contact.linkedin,
+    href: contact.linkedin,
+    icon: "linkedin" as const,
+    external: true,
+  },
+  {
+    label: "GitHub",
+    value: contact.github.replace(/^https?:\/\//, ""),
+    href: contact.github,
+    icon: "github" as const,
+    external: true,
+  },
+];
+---
+
+<Section id="contact" eyebrow="04" title="Contact">
+  <p class="max-w-2xl text-lg leading-relaxed text-pretty">{contact.intro}</p>
+
+  <ul class="mt-8 grid gap-3 sm:grid-cols-3">
+    {
+      channels.map((c) => (
+        <li>
+          <a
+            href={c.href}
+            {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            class="group flex h-full items-center gap-3 rounded-xl border border-zinc-200 p-4 transition-colors hover:border-teal-600/50 hover:bg-zinc-50 dark:border-zinc-800 dark:hover:border-teal-400/50 dark:hover:bg-zinc-900"
+          >
+            <Icon name={c.icon} class="size-5 shrink-0 text-zinc-500 group-hover:text-teal-700 dark:text-zinc-400 dark:group-hover:text-teal-400" />
+            <span class="min-w-0">
+              <span class="block text-xs font-medium tracking-wide text-zinc-500 uppercase">{c.label}</span>
+              <span class="block truncate text-sm font-medium text-zinc-900 dark:text-white">{c.value}</span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <a
+    href={contact.cv}
+    download
+    class="mt-8 inline-flex items-center gap-2 rounded-lg border border-zinc-300 px-5 py-2.5 text-sm font-medium text-zinc-900 transition-colors hover:border-zinc-400 hover:bg-zinc-50 dark:border-zinc-700 dark:text-white dark:hover:border-zinc-600 dark:hover:bg-zinc-900"
+  >
+    <Icon name="download" class="size-4" />
+    Download CV
+  </a>
+</Section>
