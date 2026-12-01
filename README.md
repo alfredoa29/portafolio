@@ -1,43 +1,68 @@
-# Astro Starter Kit: Minimal
+# Portfolio — Alfredo Guerrero González
 
-```sh
-npm create astro@latest -- --template minimal
+Personal portfolio site: **https://alfredo-guerrero-gonzalez.web.app**
+
+Java & Oracle developer working on LLM integration, MCP and REST APIs. This site is a
+static one-page portfolio that I use to learn the TypeScript / Astro ecosystem and to
+practice a real CI/CD pipeline.
+
+## Stack
+
+| Layer | Choice | Why |
+|---|---|---|
+| Framework | [Astro](https://astro.build) (TypeScript, strict) | Ships plain HTML with zero JavaScript by default: fast and nothing to maintain on a server |
+| Styling | [Tailwind CSS](https://tailwindcss.com) v4 | Utility classes, dark/light mode, responsive layout |
+| Hosting | Firebase Hosting | Free tier, HTTPS and CDN included |
+| CI/CD | GitHub Actions | Builds and deploys on every push to `main`; preview URLs for pull requests |
+
+## Project structure
+
+```
+src/
+├── data/profile.ts      # All site content (text, projects, skills, links) — edit here
+├── components/          # Hero, About, Projects, Skills, Contact, Header, ...
+├── layouts/Layout.astro # HTML shell, SEO meta tags, theme handling
+├── pages/index.astro    # The single page that composes the sections
+└── styles/global.css    # Tailwind entry point
+public/                  # Static files served as-is (cv.pdf, favicon)
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Content and layout are separated: changing a project description or adding a skill only
+touches `src/data/profile.ts`, whose TypeScript interfaces document every field.
 
-## 🚀 Project Structure
+## Run locally
 
-Inside of your Astro project, you'll see the following folders and files:
+Requires Node.js 22.23+ (the pipeline uses Node 24).
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```bash
+npm install
+npm run dev       # http://localhost:4321 with live reload
+npm run build     # static output in dist/
+npm run preview   # serve dist/ locally
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Deployment pipeline
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+```
+git push (main) ──> GitHub Actions ──> npm ci && npm run build ──> Firebase Hosting (live)
+pull request    ──> GitHub Actions ──> npm ci && npm run build ──> temporary preview channel
+```
 
-Any static assets, like images, can be placed in the `public/` directory.
+- Workflows live in `.github/workflows/` (`firebase-hosting-merge.yml` and
+  `firebase-hosting-pull-request.yml`).
+- Deployment uses a Firebase service account stored as a GitHub Actions secret; no keys are
+  committed to the repository.
+- The target site is set in `firebase.json` (`"site": "alfredo-guerrero-gonzalez"`).
+- Long-lived cache headers are applied to hashed build assets under `/_astro/`.
 
-## 🧞 Commands
+## Roadmap
 
-All commands are run from the root of the project, from a terminal:
+- [ ] Contact form
+- [ ] Open Graph image for link previews (WhatsApp, LinkedIn)
+- [ ] Mobile navigation menu
+- [ ] Spanish version
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Contact
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+[LinkedIn](https://www.linkedin.com/in/alfredo-guerrero-gonzalez) ·
+[GitHub](https://github.com/alfredoa29)
